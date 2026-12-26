@@ -11,9 +11,6 @@ class Agentsemdee < Formula
 
   def install
     libexec.install "bin", "lib"
-    inreplace libexec/"bin/agentsemdee",
-              "#!/usr/bin/env bash",
-              "#!#{Formula["bash"].opt_bin}/bash"
     bin.write_env_script libexec/"bin/agentsemdee",
                          PATH: "#{Formula["bash"].opt_bin}:#{Formula["bat"].opt_bin}:#{Formula["fzf"].opt_bin}:#{Formula["jq"].opt_bin}:$PATH"
   end
